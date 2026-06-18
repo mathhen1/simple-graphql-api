@@ -19,13 +19,13 @@ const createUser = (args: { input: UserInput }): User => {
     return user
 }
 
-const updateUser = (args: { user: User }): User => {
-    const index = usersList.findIndex(user => user.id === args.user.id)
-
+const updateUser = (args: { id: number, input: UserInput }): User => {
+    const index = usersList.findIndex(user => user.id === args.id)
+    console.log("oi ", args)
     const targetUser = usersList[index]
 
     if (targetUser) {
-        usersList[index] = args.user
+        usersList[index] = { id: args.id, name: args.input.name, email: args.input.email }
     }
 
     return targetUser
