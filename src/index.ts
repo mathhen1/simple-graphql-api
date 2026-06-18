@@ -1,15 +1,14 @@
 import express from "express"
-import { graphqlHTTP } from "express-graphql"
+import { createHandler } from "graphql-http/lib/use/express"
 import { schema } from "./graphql/schema/schema"
 import { root } from "./graphql/resolvers/resolvers"
 
 const server = express()
 const port = 9000
 
-server.use("/graphql", graphqlHTTP({
+server.use("/graphql", createHandler({
     schema: schema,
     rootValue: root,
-    graphiql: true
 }))
 
 server.listen(port, () => {
