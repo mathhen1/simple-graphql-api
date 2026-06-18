@@ -21,7 +21,6 @@ const createUser = (args: { input: UserInput }): User => {
 
 const updateUser = (args: { id: number, input: UserInput }): User => {
     const index = usersList.findIndex(user => user.id === args.id)
-    console.log("oi ", args)
     const targetUser = usersList[index]
 
     if (targetUser) {
