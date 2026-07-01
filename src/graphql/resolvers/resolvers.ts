@@ -31,9 +31,15 @@ const updateUser = (args: { id: number, input: UserInput }): User => {
 
 }
 
+const deleteUsers = (): User[] => {
+    usersList.length = 0
+    return usersList
+}
+
 export const root = {
     getUser,
     getUsers,
     createUser,
-    updateUser
+    updateUser,
+    deleteUsers
 }
