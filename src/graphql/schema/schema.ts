@@ -16,6 +16,8 @@ export const schema = buildSchema(
     type Mutation {
         createUser(input: UserInput): User
         updateUser(id: Int!, input: UserInput): User
+        deleteUsers: [User]
+        deleteUser(id: Int!): User
     }
 
     type Query {
